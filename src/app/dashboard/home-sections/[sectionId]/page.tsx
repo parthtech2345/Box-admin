@@ -63,11 +63,13 @@ export default function SectionEditorPage() {
   const [activeReqTab, setActiveReqTab] = useState<number | null>(null);
   const [activeTestimonialTab, setActiveTestimonialTab] = useState<number | null>(null);
 
-  // Auto-play interactive 80-frame hero preview when enabled
+  const TOTAL_HERO_FRAMES = 120;
+
+  // Auto-play interactive 120-frame hero preview when enabled
   useEffect(() => {
     if (!heroPlaying) return;
     const interval = setInterval(() => {
-      setHeroFrameIndex((prev) => (prev >= 79 ? 0 : prev + 1));
+      setHeroFrameIndex((prev) => (prev >= TOTAL_HERO_FRAMES - 1 ? 0 : prev + 1));
     }, 45); // ~22 fps
     return () => clearInterval(interval);
   }, [heroPlaying]);
@@ -213,7 +215,7 @@ export default function SectionEditorPage() {
                     ? "Static Banner Image Active"
                     : data.videoMode === "video-url"
                     ? "Custom MP4 Video Active"
-                    : "Interactive 80-Frame Video Active"}
+                    : "Interactive 120-Frame Video Active"}
                 </span>
               </div>
             </div>
@@ -237,7 +239,11 @@ export default function SectionEditorPage() {
               ) : data.videoMode === "video-url" && data.videoUrl ? (
                 // Custom Video File Preview
                 <video
-                  src={data.videoUrl}
+                  src={
+                    data.videoUrl.startsWith("http") || data.videoUrl.startsWith("blob:")
+                      ? data.videoUrl
+                      : `http://localhost:3000${data.videoUrl.startsWith("/") ? "" : "/"}${data.videoUrl}`
+                  }
                   controls
                   autoPlay
                   loop
@@ -245,11 +251,11 @@ export default function SectionEditorPage() {
                   className="w-full h-full object-cover object-center"
                 />
               ) : (
-                // Interactive 80-Frame Manufacturing Video Preview
+                // Interactive 120-Frame Manufacturing Video Preview
                 <div className="relative w-full h-full flex flex-col justify-between">
                   <img
-                    src={`http://localhost:3000/home/hero-frames/frame_${heroFrameIndex.toString().padStart(2, "0")}.jpg`}
-                    alt={`Hero manufacturing frame ${heroFrameIndex}`}
+                    src={`http://localhost:3000/home/hero-frames/frame_${heroFrameIndex.toString().padStart(3, "0")}.jpg`}
+                    alt={`Hero conveyor frame ${heroFrameIndex}`}
                     className="w-full h-full object-cover object-center select-none"
                   />
                   {/* Overlay Controls */}
@@ -265,7 +271,7 @@ export default function SectionEditorPage() {
                           <span>{heroPlaying ? "Pause Video" : "Play Video"}</span>
                         </button>
                         <span className="text-[11px] text-white/90">
-                          Frame: <strong className="text-white font-mono">{heroFrameIndex + 1} / 80</strong>
+                          Frame: <strong className="text-white font-mono">{heroFrameIndex + 1} / {TOTAL_HERO_FRAMES}</strong>
                         </span>
                       </div>
                       <span className="text-[11px] text-[#D1B48C]">
@@ -277,7 +283,7 @@ export default function SectionEditorPage() {
                     <input
                       type="range"
                       min={0}
-                      max={79}
+                      max={TOTAL_HERO_FRAMES - 1}
                       value={heroFrameIndex}
                       onChange={(e) => {
                         setHeroPlaying(false);
@@ -301,13 +307,13 @@ export default function SectionEditorPage() {
                 Choose or Upload Hero Media
               </h2>
               <p className="text-xs text-[#687378] mt-1">
-                Select between the interactive 80-frame manufacturing video, your own custom uploaded video, or a static high-resolution banner image.
+                Select between the interactive 120-frame conveyor video, your own custom uploaded video, or a static high-resolution banner image.
               </p>
             </div>
 
             {/* 3 Tab Selector Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Option 1: 80-Frame Interactive Video */}
+              {/* Option 1: 120-Frame Interactive Video */}
               <button
                 type="button"
                 onClick={() => setData({ ...data, mediaType: "video", videoMode: "frames" })}
@@ -332,9 +338,9 @@ export default function SectionEditorPage() {
                   )}
                 </div>
                 <div>
-                  <div className="font-bold text-xs">Interactive 80-Frame Video</div>
+                  <div className="font-bold text-xs">Interactive 120-Frame Video</div>
                   <p className="text-[11px] text-[#687378] mt-0.5 leading-snug">
-                    Mousewheel-scrubbed manufacturing video (Website default).
+                    Mousewheel-scrubbed conveyor manufacturing video (Website default).
                   </p>
                 </div>
               </button>
@@ -424,14 +430,14 @@ export default function SectionEditorPage() {
                     onClick={() =>
                       setData({
                         ...data,
-                        videoUrl: "/home/Cardboard_box_manufacturing_process_5dda02d1_1080p_gwr_video_mvp.mp4",
+                        videoUrl: "/home/Cardboard_box_moving_on_conveyor_ba9ecc81_gwr_video_mvp.mp4",
                         mediaType: "video",
                         videoMode: "video-url",
                       })
                     }
                     className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#E4DED3] hover:border-[#E97835] hover:text-[#E97835] font-semibold transition-colors cursor-pointer"
                   >
-                    🎬 1080p Factory Process Video (MP4)
+                    🎬 Conveyor Box Video (MP4)
                   </button>
                   <button
                     type="button"
@@ -474,10 +480,10 @@ export default function SectionEditorPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setData({ ...data, imageUrl: "/home/hero-frames/frame_00.jpg", mediaType: "image" })}
+                    onClick={() => setData({ ...data, imageUrl: "/home/hero-frames/frame_000.jpg", mediaType: "image" })}
                     className="text-xs px-2.5 py-1 rounded-lg bg-white border border-[#E4DED3] hover:border-[#E97835] hover:text-[#E97835] font-semibold transition-colors cursor-pointer"
                   >
-                    📦 Cardboard Frame #00
+                    📦 Conveyor Frame #000
                   </button>
                 </div>
               </div>
@@ -489,10 +495,10 @@ export default function SectionEditorPage() {
                   <Film className="w-5 h-5 text-[#E97835] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-sm font-bold text-[#202A2E]">
-                      Interactive 80-Frame Scroll Scrubbing Active on Website
+                      Interactive 120-Frame Scroll Scrubbing Active on Website
                     </strong>
                     <p className="text-xs text-[#687378] mt-1">
-                      Visitors scrub dynamically through 80 sequential frames (/home/hero-frames/frame_00.jpg to frame_79.jpg) locked smoothly to their mousewheel. Use the live preview above to scrub or play it.
+                      Visitors scrub dynamically through 120 sequential frames (/home/hero-frames/frame_000.jpg to frame_119.jpg) locked smoothly to their mousewheel. Use the live preview above to scrub or play it.
                     </p>
                   </div>
                 </div>
