@@ -13,8 +13,8 @@
   },
   "intro": {
     "badge": "RESPONSIBLE PACKAGING",
-    "title": "Why Sustainability",
-    "highlightText": "Matters in Packaging",
+    "title": "Why Sustainability Matters",
+    "highlightText": "",
     "paragraphs": [
       "Packaging plays an important role in protecting products during storage and transportation. However, the materials used, the way packaging is designed, and the manufacturing process also matter.",
       "Corrugated cardboard packaging offers a practical packaging option that can support material recovery and recycling systems when properly collected and processed. By focusing on smart dimensional planning and responsibly sourced paperboards, businesses can safeguard their goods while minimizing unnecessary material consumption."
@@ -37,13 +37,15 @@
         "description": "Systematic segregation and recovery of paper trimmings to feed circular paper reprocessing streams.",
         "icon": "Recycle"
       }
-    ]
+    ],
+    "description1": "Eco-conscious corrugated packaging engineered from renewable, recyclable paperboards.",
+    "description2": "Right-sized dimensions and circular material recovery minimizing industrial footprint."
   },
   "difference": {
     "badge": "STRUCTURAL & RESOURCE ADVANTAGES",
-    "title": "Why Corrugated Packaging",
-    "highlightText": "Makes a Difference",
-    "subtitle": "Corrugated board provides a balance of cushioning strength, structural stiffness, and material efficiency without relying on complex composite plastics.",
+    "title": "The Corrugated Difference",
+    "highlightText": "",
+    "subtitle": "Renewable fibers, circular recovery, and high compression strength without single-use plastics.",
     "cards": [
       {
         "code": "A",
@@ -85,9 +87,9 @@
   },
   "manufacturing": {
     "badge": "PRACTICAL PRODUCTION METHODOLOGY",
-    "title": "Building Responsibility",
-    "highlightText": "Into Every Stage",
-    "subtitle": "Responsible packaging manufacturing relies on disciplined workflows—from raw material planning to final inspection—ensuring materials are used effectively and scrap is captured for circular recovery.",
+    "title": "Responsible Manufacturing Workflow",
+    "highlightText": "",
+    "subtitle": "Zero-waste trim recycling, water-based flexo inks, and energy-efficient corrugation.",
     "stages": [
       {
         "step": "01",
@@ -125,9 +127,9 @@
   },
   "solutions": {
     "badge": "RESPONSIBLE PACKAGING OPTIONS",
-    "title": "Smarter Packaging Choices",
-    "highlightText": "for Different Needs",
-    "subtitle": "Every product has distinct structural demands. By tailoring dimensions, ply grades, and paperboards, packaging provides dependable protection with responsible material usage.",
+    "title": "Sustainable Packaging Solutions",
+    "highlightText": "",
+    "subtitle": "Bespoke box geometries, optimized calipers, and 100% recyclable mono-material designs.",
     "solutions": [
       {
         "title": "Custom-Sized Packaging",
@@ -173,9 +175,9 @@
   },
   "wasteReduction": {
     "badge": "PRACTICAL WASTE MINIMIZATION",
-    "title": "Small Packaging Decisions.",
-    "highlightText": "Meaningful Impact.",
-    "subtitle": "Sustainable packaging does not require complex compromises. Making deliberate decisions during box dimensioning, board engineering, and trim handling generates noticeable efficiencies.",
+    "title": "Reducing Packaging Waste",
+    "highlightText": "",
+    "subtitle": "Right-sized dimensions, board optimization, and disciplined factory scrap recovery.",
     "methods": [
       {
         "num": "01",
@@ -209,9 +211,9 @@
   },
   "faqs": {
     "badge": "CLARITY & GUIDANCE",
-    "title": "Frequently Asked Questions",
-    "highlightText": "About Sustainable Packaging",
-    "subtitle": "Clear, practical answers about paper-based materials, box recyclability, and responsible packaging design.",
+    "title": "Sustainability FAQs",
+    "highlightText": "",
+    "subtitle": "Common questions about circular materials, recycling protocols, and eco design.",
     "faqs": [
       {
         "question": "Are corrugated cardboard boxes recyclable?",
@@ -237,12 +239,13 @@
   },
   "cta": {
     "badge": "RESPONSIBLE COLLABORATION",
-    "title": "Let's Make Better Packaging Choices Together.",
-    "description": "Looking for packaging solutions that balance product protection, practical design, and responsible material choices? Talk to our team about your requirements.",
+    "title": "Build Sustainable Packaging",
+    "description": "Partner with our packaging team to engineer right-sized, fully recyclable carton solutions.",
     "primaryButtonText": "Explore Our Products",
     "primaryButtonLink": "/products",
     "secondaryButtonText": "Contact Our Team",
-    "secondaryButtonLink": "/#contact"
+    "secondaryButtonLink": "/#contact",
+    "highlightText": ""
   },
   "seo": {
     "metaTitle": "Sustainable Corrugated Packaging | AAVRIT PACKAGING",

@@ -74,7 +74,7 @@
     "sectionName": "Product Categories",
     "badge": "OUR PRODUCT RANGE",
     "title": "Comprehensive Packaging Categories",
-    "subtitle": "Explore our range of heavy-duty industrial boxes, printed retail mailers, and specialized corrugated packaging solutions.",
+    "subtitle": "Engineered box solutions designed for industrial, retail, and commercial needs.",
     "categories": [
       {
         "id": "corrugated-boxes",
@@ -119,8 +119,8 @@
     "sectionId": "why-choose-us",
     "sectionName": "Why Choose Us",
     "badge": "WHY WORK WITH US",
-    "title": "Built for Strength, Engineered for Protection",
-    "subtitle": "Discover how our manufacturing standards and rigorous quality assurance deliver dependable packaging performance.",
+    "title": "Built for Dependable Protection",
+    "subtitle": "Precision manufacturing and certified quality standards in every box.",
     "features": [
       {
         "number": "01",
@@ -165,8 +165,8 @@
     "sectionId": "custom-packaging",
     "sectionName": "Custom Packaging Solutions",
     "badge": "CUSTOM PACKAGING SOLUTIONS",
-    "title": "Packaging Designed Around Your Needs.",
-    "subtitle": "Every product has different packaging requirements. Tell us what you need, and we'll help create customized corrugated packaging solutions that fit your product, dimensions and business requirements.",
+    "title": "Packaging Designed Around You",
+    "subtitle": "Tailored dimensions, flute grades, and branding built to fit your products.",
     "description": "Every product has different packaging requirements. Tell us what you need, and we'll help create customized corrugated packaging solutions that fit your product, dimensions and business requirements.",
     "conceptTitle": "Precision Kraft Engineering from Concept to Prototype",
     "conceptDesc": "Whether shipping fragile automotive electronics, high-volume retail goods, or export produce, our engineering team designs structural dielines and fluting profiles matched to your exact payload weight and handling demands.",
@@ -228,8 +228,8 @@
     "sectionId": "manufacturing-process",
     "sectionName": "Manufacturing Process",
     "badge": "OUR MANUFACTURING PROCESS",
-    "title": "From Raw Material to Ready-to-Ship Packaging.",
-    "subtitle": "Every corrugated box goes through a carefully coordinated manufacturing process. From selecting quality raw materials to final inspection, each stage focuses on strength, precision and consistency.",
+    "title": "Precision in Every Stage",
+    "subtitle": "Carefully coordinated manufacturing ensuring structural accuracy and consistent quality.",
     "stages": [
       {
         "id": "stage-01",
@@ -328,8 +328,8 @@
     "sectionId": "industries-we-serve",
     "sectionName": "Industries We Serve",
     "badge": "INDUSTRIES WE SERVE",
-    "title": "Packaging Solutions Across Every Industry",
-    "subtitle": "From automotive components to everyday consumer products, our corrugated packaging solutions support diverse industries with reliable protection, practical design and dependable quality.",
+    "title": "Solutions for Every Industry",
+    "subtitle": "Purpose-built corrugated protection supporting diverse commercial sectors.",
     "industries": [
       {
         "id": "automotive",
@@ -453,9 +453,9 @@
   "case-studies": {
     "sectionId": "case-studies",
     "sectionName": "Case Studies & Applications",
-    "badge": "OUR WORK & APPLICATIONS",
-    "title": "Packaging Solutions in Action",
-    "subtitle": "Discover how corrugated packaging solutions serve different industries and business requirements, combining practical design, dependable protection and manufacturing precision.",
+    "badge": "PACKAGING IN ACTION",
+    "title": "Proven Real-World Applications",
+    "subtitle": "Practical packaging applications proven across demanding supply chains.",
     "applications": [
       {
         "id": "automotive",
@@ -508,9 +508,9 @@
   "box-construction": {
     "sectionId": "box-construction",
     "sectionName": "Corrugated Box Construction",
-    "badge": "PACKAGING KNOWLEDGE",
-    "title": "Choose the Right Strength for Your Packaging",
-    "subtitle": "Understanding box construction and material specifications helps you choose packaging that protects your products throughout storage and transportation.",
+    "badge": "BOARD ARCHITECTURE",
+    "title": "Choosing the Right Ply",
+    "subtitle": "Matching single, double, and triple wall strength to your payload.",
     "cutawaySubtitle": "Anatomy of Strength",
     "cutawayTitle": "The Science of 3-Layer Construction",
     "cutawayDescription": "Corrugated board is an engineered composite paper material. Hover over each layer on the image or below to inspect its structural role.",
@@ -656,8 +656,8 @@
     "sectionId": "sustainability",
     "sectionName": "Sustainability",
     "badge": "RESPONSIBLE PACKAGING",
-    "title": "Better Packaging. Thoughtful Choices.",
-    "subtitle": "Good packaging does more than protect products. Thoughtful material selection and efficient design can help reduce unnecessary packaging and support more responsible resource use.",
+    "title": "Packaging with Purpose",
+    "subtitle": "Renewable paper materials, right-sized designs, and 100% recyclable boxes.",
     "mediaTitle": "Sustainable Packaging in Motion",
     "mediaUrl": "/home/sustainability/box_manufacturing_kraft_theme.gif",
     "mediaType": "gif",
@@ -807,7 +807,7 @@
     "sectionName": "Frequently Asked Questions",
     "badge": "KNOWLEDGE BASE",
     "title": "Frequently Asked Questions",
-    "subtitle": "Clear answers on flute selections, burst factor testing, custom dimensions, and minimum order quantities.",
+    "subtitle": "Clear, practical answers about board strength, fluting, and custom orders.",
     "faqs": [
       {
         "id": "faq-1",
@@ -851,8 +851,8 @@
     "sectionId": "cta",
     "sectionName": "Final Call To Action",
     "badge": "READY TO GET STARTED",
-    "title": "Let's Engineer Your Ideal Corrugated Packaging",
-    "subtitle": "Request a custom sample, technical consultation, or bulk production quote from our packaging specialists.",
+    "title": "Let's Build Your Ideal Box",
+    "subtitle": "Connect with our packaging specialists for custom samples and volume quotes.",
     "primaryButtonText": "Request Instant Quote",
     "primaryButtonLink": "/contact",
     "secondaryButtonText": "Call Packaging Desk",

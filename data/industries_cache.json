@@ -16,8 +16,8 @@
   "landing": {
     "intro": {
       "badge": "SECTOR SPECIALIZATION",
-      "title": "Engineered Packaging for Demanding Supply Chains",
-      "description1": "From high-speed automated bottling lines to heavy-duty automotive engine transport, standard off-the-shelf corrugated boxes fail under specialized industrial stresses.",
+      "title": "Engineered Sector Protection",
+      "description1": "Bespoke corrugated compositions calibrated around your product's exact weight, transit duration, and climate.",
       "description2": "At Aavrit Packaging, we formulate bespoke corrugated compositions, calibrated flute geometries, and sector-compliant surface barrier liners engineered around your product's exact weight, transit duration, and storage climate.",
       "image": "/home/industries/automotive.jpg",
       "bullets": [
@@ -29,8 +29,8 @@
     },
     "whyChooseUs": {
       "badge": "THE AAVRIT ADVANTAGE",
-      "title": "Why Leading Industries Trust Aavrit Packaging",
-      "subtitle": "We combine precision German corrugation engineering with rapid local turnaround to protect your margins and eliminate transit damage.",
+      "title": "The Aavrit Advantage",
+      "subtitle": "Precision corrugation engineering and rapid turnaround to eliminate transit damage.",
       "reasons": [
         {
           "icon": "Ruler",
@@ -65,10 +65,11 @@
       ]
     },
     "cta": {
-      "title": "Need Custom Packaging Engineered for Your Industry?",
-      "subtitle": "Speak with our industrial packaging designers to evaluate flute specifications, request CAD dieline samples, or schedule a bulk plant audit.",
+      "title": "Consult Our Packaging Engineers",
+      "subtitle": "Get expert flute recommendations and volume quotes tailored to your industry.",
       "phone": "+91 98765 43210",
-      "email": "industrial@aavritpackaging.com"
+      "email": "industrial@aavritpackaging.com",
+      "badge": "INDUSTRY CONSULTATION"
     },
     "updatedAt": "2026-11-27T04:45:51.258Z"
   },

@@ -69,8 +69,8 @@
     "sectionId": "growth-journey",
     "sectionName": "Our Journey & Milestones",
     "badge": "OUR JOURNEY",
-    "title": "Our Journey & Manufacturing Milestones.",
-    "subtitle": "From our foundational corrugation lines in 2008 to modern high-speed automated facilities, explore every stage that shaped our quality packaging journey.",
+    "title": "Our Growth Journey",
+    "subtitle": "Key milestones and manufacturing expansions that shaped our packaging journey.",
     "milestones": [
       {
         "id": "establishment",
@@ -119,8 +119,8 @@
     "sectionId": "core-values",
     "sectionName": "Our Core Values",
     "badge": "OUR CORE VALUES",
-    "title": "What We Stand For Shapes Everything We Do.",
-    "subtitle": "Our values guide the way we work, the solutions we create and the relationships we build. Much like corrugated cardboard derives its integrity from synchronized paper layers, our company culture is reinforced by each core principle.",
+    "title": "Our Core Values",
+    "subtitle": "The guiding principles that shape our craftsmanship, culture, and client trust.",
     "diagramHeading": "INTERACTIVE CORRUGATED CROSS-SECTION",
     "diagramBadge": "5-Ply Structural Metaphor",
     "values": [
@@ -171,8 +171,8 @@
     "sectionId": "vision-mission",
     "sectionName": "Vision & Mission",
     "badge": "OUR VISION & MISSION",
-    "title": "From Vision to Reality.",
-    "subtitle": "One purpose. Every box. A better packaging future.",
+    "title": "From Vision to Reality",
+    "subtitle": "Purpose-driven packaging engineering built for a sustainable manufacturing future.",
     "vision": {
       "badgeNumber": "01",
       "title": "Shaping the Future of Packaging.",
@@ -203,8 +203,8 @@
     "sectionId": "manufacturing-experience",
     "sectionName": "Manufacturing Experience",
     "badge": "OUR MANUFACTURING EXPERIENCE",
-    "title": "Packaging Solutions, Made with Purpose.",
-    "subtitle": "Explore illustrative packaging applications demonstrating how different products and industries are served with precision-engineered corrugated packaging solutions.",
+    "title": "Packaging Made with Purpose",
+    "subtitle": "Real-world packaging applications engineered for diverse industrial requirements.",
     "projects": [
       {
         "id": "automotive-packaging",
@@ -265,8 +265,8 @@
     "sectionId": "leadership-team",
     "sectionName": "Leadership & Management Team",
     "badge": "LEADERSHIP & MANAGEMENT",
-    "title": "Guided by Experience. Driven by Purpose.",
-    "subtitle": "Behind every successful business is a clear vision and a commitment to doing things better. Meet the founders and operations leaders guiding Aavrit Packaging.",
+    "title": "Leadership & Vision",
+    "subtitle": "Experienced founders and operations leaders guiding our manufacturing journey.",
     "teamBadge": "THE PEOPLE BEHIND OUR WORK",
     "teamTitle": "Meet Our Management Team",
     "teamSubtitle": "A dedicated team working together to keep our operations organized, our processes moving and our commitments on track.",
@@ -318,8 +318,8 @@
     "sectionId": "working-principles",
     "sectionName": "Working Principles",
     "badge": "HOW WE WORK",
-    "title": "The Principles Behind Every Box We Create.",
-    "subtitle": "Our approach brings together thoughtful manufacturing, customer-focused solutions and a consistent commitment to quality.",
+    "title": "Our Working Principles",
+    "subtitle": "Thoughtful manufacturing, client-focused solutions, and certified quality standards.",
     "principles": [
       {
         "number": "01",
@@ -374,7 +374,7 @@
     "sectionName": "Frequently Asked Questions",
     "badge": "HAVE QUESTIONS?",
     "title": "Frequently Asked Questions",
-    "subtitle": "Find answers to common questions about our company, packaging solutions and manufacturing approach.",
+    "subtitle": "Clear answers about our company, capabilities, and manufacturing standards.",
     "faqs": [
       {
         "id": "about-faq-1",

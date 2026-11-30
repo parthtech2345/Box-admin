@@ -19,14 +19,29 @@
     "sectionId": "box-types",
     "sectionName": "Custom Box Architectures",
     "badge": "CUSTOMIZABLE STRUCTURES",
-    "title": "Select Your Custom Box Architecture",
-    "subtitle": "Every design is fabricated from scratch to match your dimensions, drop-test requirements, and material load thresholds.",
+    "title": "Custom Box Architectures",
+    "subtitle": "Precision-fabricated box designs engineered to match your payload and dimensions.",
     "filterCategories": [
-      { "id": "all", "label": "All Custom Styles" },
-      { "id": "die-cut", "label": "Die-Cut Mailers" },
-      { "id": "corrugated", "label": "Master Shippers (RSC)" },
-      { "id": "printed", "label": "Branded Flexo" },
-      { "id": "industrial", "label": "Industrial & Partitions" }
+      {
+        "id": "all",
+        "label": "All Custom Styles"
+      },
+      {
+        "id": "die-cut",
+        "label": "Die-Cut Mailers"
+      },
+      {
+        "id": "corrugated",
+        "label": "Master Shippers (RSC)"
+      },
+      {
+        "id": "printed",
+        "label": "Branded Flexo"
+      },
+      {
+        "id": "industrial",
+        "label": "Industrial & Partitions"
+      }
     ],
     "boxTypes": [
       {
@@ -101,9 +116,9 @@
   "capabilities": {
     "sectionId": "capabilities",
     "sectionName": "Manufacturing Capabilities",
-    "badge": "ENGINEERING ADVANTAGE",
-    "title": "Precision Corrugated Manufacturing Capabilities",
-    "subtitle": "From custom board chemistry to rapid automated cutting, explore how our technical setup delivers unmatched protection.",
+    "badge": "MANUFACTURING CAPABILITIES",
+    "title": "Bespoke Capabilities",
+    "subtitle": "Advanced board chemistry and automated cutting delivering unmatched box protection.",
     "capabilities": [
       {
         "id": "cap-1",
@@ -153,9 +168,9 @@
   "process": {
     "sectionId": "process",
     "sectionName": "Manufacturing Process",
-    "badge": "FROM CONCEPT TO DISPATCH",
-    "title": "Four Steps to Your Custom Packaging",
-    "subtitle": "A streamlined, transparent workflow engineered to take your product from raw dimensions to dock delivery in days.",
+    "badge": "DEVELOPMENT WORKFLOW",
+    "title": "Our 4-Stage Process",
+    "subtitle": "A streamlined workflow from initial dimensions to rapid dock delivery.",
     "steps": [
       {
         "step": "01",
@@ -188,8 +203,8 @@
     "sectionId": "configurator",
     "sectionName": "Interactive Configurator & Form",
     "badge": "INTERACTIVE CONFIGURATOR",
-    "title": "Configure Your Custom Box Specifications",
-    "subtitle": "Input your box size, preferred wall ply, and printing requirements to generate an instant engineering summary and request an expedited quotation.",
+    "title": "Configure Your Box",
+    "subtitle": "Select dimensions, wall ply, and printing for an instant specification summary.",
     "formTitle": "Box Configuration",
     "summaryTitle": "ENGINEERING SUMMARY",
     "defaultLength": "12",

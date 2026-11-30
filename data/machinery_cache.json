@@ -18,9 +18,9 @@
   "intro": {
     "badge": "MANUFACTURING EXCELLENCE",
     "title": "Technology Behind Every Box",
-    "highlightText": "Every Box",
-    "description1": "Our manufacturing process combines machinery, skilled operations, and quality-focused production methods to create corrugated packaging solutions for different industries.",
-    "description2": "From heavy-duty industrial shipping containers to precision-folded e-commerce mailers, our facility integrates specialized machinery for corrugating, sheet pasting, high-definition flexo printing, rotary die-cutting, slitting, and automated joint assembly.",
+    "highlightText": "",
+    "description1": "High-speed corrugation lines and precision die-cutting engineered for consistent box strength.",
+    "description2": "Specialized machinery for flexo printing, slotting, and automated assembly across multi-ply profiles.",
     "image": "/Machinery/intro-machinery.png",
     "imageAlt": "AAVRIT PACKAGING Modern Manufacturing Facility",
     "cardTitle": "Manufacturing Operations",
@@ -58,16 +58,16 @@
   "gridHeader": {
     "sectionId": "grid-header",
     "badge": "CORE PLANT INFRASTRUCTURE",
-    "title": "Our Machinery &",
-    "highlightText": "Equipment",
-    "subtitle": "Explore the dedicated machinery operating in our manufacturing plant, engineered to produce high-end corrugated cartons with precision, speed, and durability.",
+    "title": "Our Machinery Fleet",
+    "highlightText": "",
+    "subtitle": "Industrial-scale corrugation equipment engineered for high-volume packaging production.",
     "updatedAt": "2026-11-28T03:40:36.758Z"
   },
   "whyMatters": {
     "badge": "OPERATIONAL ADVANTAGE",
-    "title": "Supporting Consistent Manufacturing",
-    "highlightText": "Manufacturing",
-    "subtitle": "Our machinery investments focus on dimensional repeatability, material integrity, and dependable corrugated box fabrication.",
+    "title": "Built for Consistent Precision",
+    "highlightText": "",
+    "subtitle": "Calibrated slotting, uniform fluting, and continuous quality inspection in every batch.",
     "blocks": [
       {
         "icon": "Zap",
@@ -94,9 +94,9 @@
   "cta": {
     "listing": {
       "badge": "PACKAGING & PLANT EXPERTISE",
-      "title": "Looking for Reliable Packaging Solutions?",
-      "highlightText": "Packaging Solutions?",
-      "description": "Explore our manufacturing capabilities and discuss your packaging requirements with our engineering and production team.",
+      "title": "Schedule a Factory Visit",
+      "highlightText": "",
+      "description": "Tour our manufacturing plant or discuss packaging specifications with our engineering team.",
       "buttonText": "Contact Our Team",
       "buttonLink": "/#contact",
       "phone": "+91 98765 43210",
@@ -104,9 +104,9 @@
     },
     "detail": {
       "badge": "MANUFACTURING CONSULTATION",
-      "title": "Want to Know More About Our Capabilities?",
-      "highlightText": "Our Capabilities?",
-      "description": "Get in touch with our team to learn more about our manufacturing processes, equipment tolerances, and custom packaging solutions.",
+      "title": "Consult Our Machinery Experts",
+      "highlightText": "",
+      "description": "Speak directly with our technical team about equipment tolerances and production capacity.",
       "buttonText": "Contact Us",
       "buttonLink": "/#contact",
       "phone": "+91 98765 43210",

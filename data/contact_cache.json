@@ -49,7 +49,7 @@
   "inquiryForm": {
     "badge": "DIRECT INQUIRY DESK",
     "title": "Send Us Your Inquiry",
-    "description": "Tell us a little about your packaging requirements. Our team will review your inquiry and get back to you.",
+    "description": "Tell us your packaging specifications. Our team will review and reply within 24 hours.",
     "form": {
       "section1Title": "1. Contact Details",
       "nameLabel": "Full Name",
@@ -122,8 +122,8 @@
   },
   "locationMap": {
     "badge": "PLANT ACCESSIBILITY",
-    "title": "Find Our Manufacturing Plant",
-    "subtitle": "Visit our manufacturing facility or use the interactive map below for route planning and dispatch logistics.",
+    "title": "Our Manufacturing Plant",
+    "subtitle": "Visit our facility or plan logistics routes using the interactive map below.",
     "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117502.83605481745!2d72.50284759999999!3d22.998059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85c2e17e4e13%3A0xb304b4f5358045b!2sGIDC%20Phase%20II%2C%20Vatva%2C%20Ahmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
     "googleMapsUrl": "https://maps.google.com/?q=Plot+No.+42,+Phase+II+GIDC+Industrial+Estate,+Gujarat+382445,+India",
     "plantName": "AAVRIT PACKAGING",
@@ -135,8 +135,8 @@
   },
   "whyConnect": {
     "badge": "DIRECT COLLABORATION",
-    "title": "Why Connect With AAVRIT PACKAGING",
-    "subtitle": "We collaborate with businesses across industrial manufacturing, automotive, pharma, and retail to develop durable, cost-effective packaging.",
+    "title": "Why Connect With Us",
+    "subtitle": "Direct collaboration with packaging specialists to engineer durable, cost-effective boxes.",
     "reasons": [
       {
         "title": "Packaging Requirement Discussion",
@@ -167,7 +167,7 @@
   "faqs": {
     "badge": "CLARITY & GUIDANCE",
     "title": "Frequently Asked Questions",
-    "subtitle": "Find quick answers to common questions about inquiries, product guidance, custom box specifications, and working with AAVRIT PACKAGING.",
+    "subtitle": "Quick answers about order inquiries, custom box specifications, and dispatch logistics.",
     "faqs": [
       {
         "question": "How can I request a packaging quotation?",
