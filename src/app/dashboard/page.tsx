@@ -4,146 +4,202 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Package,
-  Layers,
-  Database,
-  RefreshCw,
+  Factory,
+  Cog,
+  FileText,
+  Mail,
   ExternalLink,
   ArrowRight,
-  CheckCircle2,
-  PlaySquare,
+  RefreshCw,
+  Sliders,
+  Leaf,
   Image as ImageIcon,
-  Sliders,
-  Sparkles,
-  Building2,
-  Boxes,
-  ShieldCheck,
-  Factory,
-  Briefcase,
-  Layers3,
-  Leaf,
-  Handshake,
-  MessageSquareQuote,
-  HelpCircle,
-  Home as HomeIcon,
-} from "lucide-react";
-import { HOME_SECTIONS_LIST } from "@/lib/defaultHomeData";
-import { ABOUT_SECTIONS_LIST } from "@/lib/defaultAboutData";
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  PlaySquare,
-  Building2,
-  Boxes,
-  ShieldCheck,
-  Sliders,
-  Factory,
   Layers,
-  Briefcase,
-  Layers3,
-  Leaf,
-  Handshake,
-  MessageSquareQuote,
-  HelpCircle,
   Sparkles,
-};
+  Inbox,
+} from "lucide-react";
+
+interface DashboardStats {
+  products: number;
+  industries: number;
+  machinery: number;
+  blogs: number;
+  inquiries: number;
+}
+
+interface InquiryItem {
+  _id: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  company?: string;
+  subject?: string;
+  message?: string;
+  createdAt?: string;
+}
 
 export default function DashboardOverviewPage() {
-  const [sectionsData, setSectionsData] = useState<Record<string, any>>({});
-  const [aboutSectionsData, setAboutSectionsData] = useState<Record<string, any>>({});
-  const [activeTab, setActiveTab] = useState<"home" | "about">("home");
+  const [stats, setStats] = useState<DashboardStats>({
+    products: 0,
+    industries: 0,
+    machinery: 0,
+    blogs: 0,
+    inquiries: 0,
+  });
+  const [recentInquiries, setRecentInquiries] = useState<InquiryItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [seeding, setSeeding] = useState(false);
-  const [seedSuccess, setSeedSuccess] = useState<string | null>(null);
 
-  const fetchSections = async () => {
+  const websiteUrl =
+    process.env.NEXT_PUBLIC_WEBSITE_URL || "https://box-website-chi.vercel.app";
+
+  const fetchStats = async () => {
     try {
       setLoading(true);
-      const [resHome, resAbout] = await Promise.all([
-        fetch("/api/home-sections"),
-        fetch("/api/about-sections"),
-      ]);
-      const dataHome = await resHome.json();
-      const dataAbout = await resAbout.json();
-      if (dataHome.success) setSectionsData(dataHome.data || {});
-      if (dataAbout.success) setAboutSectionsData(dataAbout.data || {});
+      const res = await fetch("/api/dashboard-stats");
+      const data = await res.json();
+      if (data.success) {
+        setStats(data.stats);
+        setRecentInquiries(data.recentInquiries || []);
+      }
     } catch (e) {
-      console.error("Failed to load sections", e);
+      console.error("Failed to load dashboard stats", e);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchSections();
+    fetchStats();
   }, []);
 
-  const handleSeedDefaults = async () => {
-    const isAbout = activeTab === "about";
-    const targetName = isAbout ? "9 About Us sections" : "14 homepage sections";
-    const endpoint = isAbout ? "/api/about-sections" : "/api/home-sections";
+  const statCards = [
+    {
+      label: "Total Products",
+      value: stats.products,
+      href: "/dashboard/products",
+      icon: Package,
+      color: "text-[#E97835]",
+      bg: "bg-[#E97835]/10",
+    },
+    {
+      label: "Industries",
+      value: stats.industries,
+      href: "/dashboard/industries",
+      icon: Factory,
+      color: "text-[#A65D32]",
+      bg: "bg-[#A65D32]/10",
+    },
+    {
+      label: "Machinery",
+      value: stats.machinery,
+      href: "/dashboard/machinery",
+      icon: Cog,
+      color: "text-[#202A2E]",
+      bg: "bg-[#202A2E]/10",
+    },
+    {
+      label: "Blog Articles",
+      value: stats.blogs,
+      href: "/dashboard/blogs",
+      icon: FileText,
+      color: "text-emerald-700",
+      bg: "bg-emerald-500/10",
+    },
+    {
+      label: "Total Inquiries",
+      value: stats.inquiries,
+      href: "/dashboard/inquiries",
+      icon: Mail,
+      color: "text-blue-700",
+      bg: "bg-blue-500/10",
+    },
+  ];
 
-    if (!confirm(`This will synchronize all ${targetName} with website defaults in MongoDB. Proceed?`)) {
-      return;
-    }
-    setSeeding(true);
-    setSeedSuccess(null);
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "seed" }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setSeedSuccess(`All ${targetName} synchronized successfully with MongoDB!`);
-        fetchSections();
-      } else {
-        alert("Failed to seed: " + data.message);
-      }
-    } catch (e: any) {
-      alert("Error seeding: " + e.message);
-    } finally {
-      setSeeding(false);
-      setTimeout(() => setSeedSuccess(null), 4000);
-    }
-  };
-
-  const heroData = sectionsData["hero"] || {};
-  const heroMediaType = heroData.mediaType || "video";
+  const quickLinks = [
+    {
+      title: "Products Catalog",
+      desc: "Add, edit, or reorder corrugated box products",
+      href: "/dashboard/products",
+      icon: Package,
+    },
+    {
+      title: "Blogs & Insights",
+      desc: "Publish articles, guides, and SEO metadata",
+      href: "/dashboard/blogs",
+      icon: FileText,
+    },
+    {
+      title: "Industries",
+      desc: "Manage industry-specific packaging solutions",
+      href: "/dashboard/industries",
+      icon: Factory,
+    },
+    {
+      title: "Machinery",
+      desc: "Update plant machinery & testing equipment",
+      href: "/dashboard/machinery",
+      icon: Cog,
+    },
+    {
+      title: "Custom Packaging",
+      desc: "Configure custom box options & specs",
+      href: "/dashboard/custom-packaging",
+      icon: Layers,
+    },
+    {
+      title: "Sustainability",
+      desc: "Update eco-friendly & green initiatives",
+      href: "/dashboard/sustainability",
+      icon: Leaf,
+    },
+    {
+      title: "Gallery",
+      desc: "Manage showcase photos & media",
+      href: "/dashboard/gallery",
+      icon: ImageIcon,
+    },
+    {
+      title: "Site Management",
+      desc: "Global settings, header, footer & contact info",
+      href: "/dashboard/management",
+      icon: Sliders,
+    },
+  ];
 
   return (
     <div className="space-y-8">
-      {/* Top Banner / Welcome */}
-      <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#D1B48C]/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Top Welcome Banner */}
+      <div className="bg-white border border-[#E4DED3] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-72 h-72 bg-[#D1B48C]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E97835]/10 border border-[#E97835]/20 text-[#E97835] text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Industrial Packaging CMS</span>
+            <span>AAVRIT PACKAGING • Admin Overview</span>
           </div>
-          <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#202A2E] tracking-tight">
-            Homepage Content Management
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#202A2E] tracking-tight">
+            Website Control Center
           </h1>
-          <p className="text-sm text-[#687378] mt-2 leading-relaxed">
-            Manage, upload media (video, image, or gif), and customize all 14 sections of the Aavrit Packaging homepage. All changes sync directly to MongoDB and display in real time on the website.
+          <p className="text-sm text-[#62574D] mt-1.5">
+            Live overview of your products, blogs, industries, machinery, and customer inquiries stored in MongoDB Atlas.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 relative z-10">
+        <div className="relative z-10 flex flex-wrap items-center gap-3">
           <button
-            onClick={handleSeedDefaults}
-            disabled={seeding}
-            className="px-4 py-2.5 rounded-xl bg-[#F5F2EB] hover:bg-[#EAE4D7] text-[#202A2E] text-xs font-bold border border-[#E4DED3] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            type="button"
+            onClick={fetchStats}
+            disabled={loading}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E4DED3] bg-[#FAF7F2] hover:bg-[#F0EAE0] text-[#202A2E] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${seeding ? "animate-spin" : ""}`} />
-            <span>{seeding ? "Syncing..." : "Seed All Defaults to MongoDB"}</span>
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            Refresh
           </button>
-
           <a
-            href="http://localhost:3000"
+            href={websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-[#E97835] hover:bg-[#d66a2a] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#202A2E] hover:bg-[#E97835] text-white text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <span>View Live Website</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -151,268 +207,136 @@ export default function DashboardOverviewPage() {
         </div>
       </div>
 
-      {seedSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>{seedSuccess}</span>
-        </div>
-      )}
-
-      {/* KPI Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Sections */}
-        <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#687378]">
-              Total Sections
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-[#D1B48C]/20 text-[#845B32] flex items-center justify-center">
-              <Layers className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-heading font-extrabold text-3xl text-[#202A2E]">
-            14
-          </div>
-          <p className="text-xs text-[#687378] mt-1">From Hero to Final CTA</p>
-        </div>
-
-        {/* Hero Section Media Mode */}
-        <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#687378]">
-              Hero Media Mode
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-[#E97835]/15 text-[#E97835] flex items-center justify-center">
-              {heroMediaType === "video" ? (
-                <PlaySquare className="w-4 h-4" />
-              ) : (
-                <ImageIcon className="w-4 h-4" />
-              )}
-            </div>
-          </div>
-          <div className="font-heading font-extrabold text-2xl text-[#202A2E] capitalize flex items-center gap-2">
-            <span>{heroMediaType} Mode</span>
-            <span
-              className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
-                heroMediaType === "video"
-                  ? "bg-blue-100 text-blue-700"
-                  : "bg-emerald-100 text-emerald-700"
-              }`}
+      {/* KPI Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {statCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link
+              key={card.label}
+              href={card.href}
+              className="group bg-white border border-[#E4DED3] hover:border-[#E97835]/50 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
             >
-              Active
-            </span>
-          </div>
-          <Link
-            href="/dashboard/home-sections/hero"
-            className="text-xs text-[#E97835] font-bold hover:underline mt-1 inline-block"
-          >
-            Switch to {heroMediaType === "video" ? "Image" : "Video"} &rarr;
-          </Link>
-        </div>
-
-        {/* Database Status */}
-        <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#687378]">
-              MongoDB Database
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-              <Database className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-heading font-extrabold text-2xl text-[#202A2E]">
-            box-website
-          </div>
-          <p className="text-xs text-emerald-700 font-semibold mt-1 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Collection: home_sections
-          </p>
-        </div>
-
-        {/* Media Formats Supported */}
-        <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-2xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#687378]">
-              Media Supported
-            </span>
-            <div className="w-8 h-8 rounded-lg bg-[#E97835]/15 text-[#E97835] flex items-center justify-center">
-              <Package className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-heading font-extrabold text-2xl text-[#202A2E]">
-            Video / Image / GIF
-          </div>
-          <p className="text-xs text-[#687378] mt-1">Multi-format upload engine</p>
-        </div>
+              <div className="flex items-center justify-between">
+                <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center`}>
+                  <Icon className={`w-5 h-5 ${card.color}`} />
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#8C989E] group-hover:text-[#E97835] group-hover:translate-x-0.5 transition-all" />
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-[#202A2E] tracking-tight">
+                  {loading ? "—" : card.value}
+                </p>
+                <p className="text-xs font-semibold text-[#62574D] mt-1">
+                  {card.label}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Section Tabs Switcher */}
-      <div className="flex items-center gap-2 p-1.5 bg-[#FAF9F5] border border-[#E4DED3] rounded-2xl w-fit">
-        <button
-          type="button"
-          onClick={() => setActiveTab("home")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === "home"
-              ? "bg-[#E97835] text-white shadow-xs"
-              : "text-[#687378] hover:text-[#202A2E] hover:bg-white"
-          }`}
-        >
-          <HomeIcon className="w-3.5 h-3.5" />
-          <span>Homepage CMS (14)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("about")}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === "about"
-              ? "bg-[#E97835] text-white shadow-xs"
-              : "text-[#687378] hover:text-[#202A2E] hover:bg-white"
-          }`}
-        >
-          <Building2 className="w-3.5 h-3.5" />
-          <span>About Us CMS (9)</span>
-        </button>
-      </div>
-
-      {/* Dynamic Sections Grid */}
-      {activeTab === "home" ? (
-        <div>
-          <div className="flex items-center justify-between mb-4">
+      {/* Recent Inquiries + Quick Management */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Recent Inquiries */}
+        <div className="lg:col-span-7 bg-white border border-[#E4DED3] rounded-2xl p-6 shadow-xs flex flex-col">
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#FAF7F2]">
             <div>
-              <h2 className="font-heading font-bold text-xl text-[#202A2E]">
-                Homepage Sections
-              </h2>
-              <p className="text-xs text-[#687378] mt-0.5">
-                Select any section to edit its content, upload media, or modify parameters.
+              <h2 className="text-lg font-bold text-[#202A2E]">Recent Inquiries</h2>
+              <p className="text-xs text-[#62574D]">
+                Latest quote requests &amp; contact messages
               </p>
             </div>
-            <span className="text-xs text-[#E97835] font-bold bg-[#E97835]/10 px-3 py-1 rounded-full border border-[#E97835]/25">
-              14 Sections Available
-            </span>
+            <Link
+              href="/dashboard/inquiries"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A65D32] hover:text-[#E97835] transition-colors"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {HOME_SECTIONS_LIST.map((sec, idx) => {
-              const IconComponent = ICON_MAP[sec.icon] || Boxes;
-              const currentData = sectionsData[sec.id] || {};
-              const isHero = sec.id === "hero";
-              const updated = currentData.updatedAt
-                ? new Date(currentData.updatedAt).toLocaleDateString()
-                : "Default";
+          {loading ? (
+            <div className="py-12 text-center text-sm text-[#62574D]">
+              Loading inquiries...
+            </div>
+          ) : recentInquiries.length === 0 ? (
+            <div className="py-12 text-center space-y-2">
+              <Inbox className="w-8 h-8 text-[#D1B48C] mx-auto" />
+              <p className="text-sm font-medium text-[#202A2E]">No inquiries yet</p>
+              <p className="text-xs text-[#62574D]">
+                New customer quote requests from the website will appear here.
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#FAF7F2]">
+              {recentInquiries.map((inq) => (
+                <div key={inq._id} className="py-3.5 flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-[#202A2E] truncate">
+                      {inq.name || "Customer"}{" "}
+                      {inq.company ? (
+                        <span className="font-normal text-[#62574D]">• {inq.company}</span>
+                      ) : null}
+                    </p>
+                    <p className="text-xs text-[#62574D] truncate mt-0.5">
+                      {inq.email || inq.phone || "No contact info"}
+                    </p>
+                    {inq.message && (
+                      <p className="text-xs text-[#62574D] line-clamp-1 mt-1">
+                        {inq.message}
+                      </p>
+                    )}
+                  </div>
+                  <span className="text-[11px] text-[#8C989E] whitespace-nowrap shrink-0">
+                    {inq.createdAt
+                      ? new Date(inq.createdAt).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                        })
+                      : "Recent"}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
+        {/* Quick Management Links */}
+        <div className="lg:col-span-5 bg-white border border-[#E4DED3] rounded-2xl p-6 shadow-xs">
+          <div className="pb-4 mb-4 border-b border-[#FAF7F2]">
+            <h2 className="text-lg font-bold text-[#202A2E]">Quick Management</h2>
+            <p className="text-xs text-[#62574D]">
+              Jump directly to any website section
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
               return (
-                <div
-                  key={sec.id}
-                  className="bg-[#FFFFFF] border border-[#E4DED3] hover:border-[#E97835] rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group p-3.5 rounded-xl border border-[#E4DED3] hover:border-[#E97835]/50 bg-[#FAF7F2]/60 hover:bg-white transition-all flex items-start gap-3"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] border border-[#E4DED3] text-[#202A2E] flex items-center justify-center group-hover:bg-[#E97835] group-hover:text-white transition-colors">
-                        <IconComponent className="w-5 h-5" />
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-mono font-bold text-[#A0ACB2]">
-                          #{(idx + 1).toString().padStart(2, "0")}
-                        </span>
-                        {isHero && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E97835]/15 text-[#E97835]">
-                            {heroMediaType.toUpperCase()}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <h3 className="font-heading font-bold text-base text-[#202A2E] group-hover:text-[#E97835] transition-colors">
-                      {sec.name}
-                    </h3>
-                    <p className="text-xs text-[#687378] mt-1.5 line-clamp-2 leading-relaxed">
-                      {sec.description}
+                  <div className="w-8 h-8 rounded-lg bg-white border border-[#E4DED3] flex items-center justify-center shrink-0 group-hover:border-[#E97835]/40">
+                    <Icon className="w-4 h-4 text-[#A65D32]" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#202A2E] group-hover:text-[#A65D32] truncate">
+                      {item.title}
+                    </p>
+                    <p className="text-[11px] text-[#62574D] line-clamp-2 mt-0.5 leading-snug">
+                      {item.desc}
                     </p>
                   </div>
-
-                  <div className="mt-5 pt-4 border-t border-[#E4DED3] flex items-center justify-between">
-                    <span className="text-[11px] text-[#A0ACB2]">
-                      Updated: <strong className="text-[#687378]">{updated}</strong>
-                    </span>
-                    <Link
-                      href={`/dashboard/home-sections/${sec.id}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F2EB] group-hover:bg-[#E97835] text-[#202A2E] group-hover:text-white text-xs font-bold transition-all"
-                    >
-                      <span>Edit Section</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
+                </Link>
               );
             })}
           </div>
         </div>
-      ) : (
-        <div>
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[#202A2E]">
-                About Us Page Sections
-              </h2>
-              <p className="text-xs text-[#687378] mt-0.5">
-                Manage hero banner, mascot character/GIF, company history, 5-ply core values, leadership team, and FAQs.
-              </p>
-            </div>
-            <span className="text-xs text-[#E97835] font-bold bg-[#E97835]/10 px-3 py-1 rounded-full border border-[#E97835]/25">
-              9 Sections Available
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {ABOUT_SECTIONS_LIST.map((sec, idx) => {
-              const IconComponent = ICON_MAP[sec.icon] || Building2;
-              const currentData = aboutSectionsData[sec.id] || {};
-              const updated = currentData.updatedAt
-                ? new Date(currentData.updatedAt).toLocaleDateString()
-                : "Default";
-
-              return (
-                <div
-                  key={sec.id}
-                  className="bg-[#FFFFFF] border border-[#E4DED3] hover:border-[#E97835] rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] border border-[#E4DED3] text-[#202A2E] flex items-center justify-center group-hover:bg-[#E97835] group-hover:text-white transition-colors">
-                        <IconComponent className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-[#A0ACB2]">
-                        #{(idx + 1).toString().padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading font-bold text-base text-[#202A2E] group-hover:text-[#E97835] transition-colors">
-                      {sec.name}
-                    </h3>
-                    <p className="text-xs text-[#687378] mt-1.5 line-clamp-2 leading-relaxed">
-                      {sec.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-[#E4DED3] flex items-center justify-between">
-                    <span className="text-[11px] text-[#A0ACB2]">
-                      Updated: <strong className="text-[#687378]">{updated}</strong>
-                    </span>
-                    <Link
-                      href={`/dashboard/about-sections/${sec.id}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5F2EB] group-hover:bg-[#E97835] text-[#202A2E] group-hover:text-white text-xs font-bold transition-all"
-                    >
-                      <span>Edit Section</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
