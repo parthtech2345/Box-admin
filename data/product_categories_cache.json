@@ -15,7 +15,8 @@
       "metaKeywords": "corrugated boxes, 3 ply boxes, 5 ply boxes, 7 ply boxes, regular slotted cartons, industrial shipping boxes, Aavrit Packaging",
       "canonicalLink": "https://aavritpackaging.com/products?category=corrugated-boxes",
       "schemaMarkup": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"CollectionPage\",\n  \"name\": \"Corrugated Boxes\",\n  \"description\": \"Standard slotted cartons and heavy-duty multi-ply boxes engineered for structural stacking and high load endurance.\",\n  \"url\": \"https://aavritpackaging.com/products?category=corrugated-boxes\",\n  \"provider\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Aavrit Packaging\",\n    \"url\": \"https://aavritpackaging.com\"\n  }\n}"
-    }
+    },
+    "updatedAt": "2026-12-01T05:59:03.297Z"
   },
   {
     "id": "printed-corrugated-boxes",

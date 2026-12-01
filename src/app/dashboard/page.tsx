@@ -76,7 +76,7 @@ export default function DashboardOverviewPage() {
     {
       label: "Total Products",
       value: stats.products,
-      href: "/dashboard/products",
+      href: "/dashboard/products/categories",
       icon: Package,
       color: "text-[#E97835]",
       bg: "bg-[#E97835]/10",
@@ -84,7 +84,7 @@ export default function DashboardOverviewPage() {
     {
       label: "Industries",
       value: stats.industries,
-      href: "/dashboard/industries",
+      href: "/dashboard/industries/items",
       icon: Factory,
       color: "text-[#A65D32]",
       bg: "bg-[#A65D32]/10",
@@ -108,7 +108,7 @@ export default function DashboardOverviewPage() {
     {
       label: "Total Inquiries",
       value: stats.inquiries,
-      href: "/dashboard/inquiries",
+      href: "/dashboard/contact",
       icon: Mail,
       color: "text-blue-700",
       bg: "bg-blue-500/10",
@@ -119,7 +119,7 @@ export default function DashboardOverviewPage() {
     {
       title: "Products Catalog",
       desc: "Add, edit, or reorder corrugated box products",
-      href: "/dashboard/products",
+      href: "/dashboard/products/categories",
       icon: Package,
     },
     {
@@ -131,7 +131,7 @@ export default function DashboardOverviewPage() {
     {
       title: "Industries",
       desc: "Manage industry-specific packaging solutions",
-      href: "/dashboard/industries",
+      href: "/dashboard/industries/items",
       icon: Factory,
     },
     {
@@ -248,7 +248,7 @@ export default function DashboardOverviewPage() {
               </p>
             </div>
             <Link
-              href="/dashboard/inquiries"
+              href="/dashboard/contact"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A65D32] hover:text-[#E97835] transition-colors"
             >
               <span>View All</span>
