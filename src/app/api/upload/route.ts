@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { put } from "@vercel/blob";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 
@@ -20,7 +21,31 @@ export async function POST(req: NextRequest) {
     const timestamp = Date.now();
     const fileName = `${timestamp}_${originalName}`;
 
-    // Target upload directories
+    // Determine media type
+    let mediaType = "image";
+    if (ext === ".mp4" || ext === ".webm" || ext === ".ogg" || ext === ".mov") {
+      mediaType = "video";
+    } else if (ext === ".gif") {
+      mediaType = "gif";
+    }
+
+    // Use Vercel Blob in production when BLOB_READ_WRITE_TOKEN is configured
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await put(`uploads/${fileName}`, buffer, {
+        access: "public",
+        contentType: file.type || undefined,
+      });
+
+      return NextResponse.json({
+        success: true,
+        url: blob.url,
+        fileName,
+        mediaType,
+        size: file.size,
+      });
+    }
+
+    // Fallback: Target upload directories for local development
     const adminUploadDir = path.join(process.cwd(), "public", "uploads");
     const websiteUploadDir = path.resolve(process.cwd(), "..", "Box-website", "public", "uploads");
 
@@ -40,14 +65,6 @@ export async function POST(req: NextRequest) {
       await writeFile(path.join(websiteUploadDir, fileName), buffer);
     } catch (e) {
       console.warn("Could not mirror file to Box-website uploads directory:", e);
-    }
-
-    // Determine media type
-    let mediaType = "image";
-    if (ext === ".mp4" || ext === ".webm" || ext === ".ogg" || ext === ".mov") {
-      mediaType = "video";
-    } else if (ext === ".gif") {
-      mediaType = "gif";
     }
 
     const relativeUrl = `/uploads/${fileName}`;
