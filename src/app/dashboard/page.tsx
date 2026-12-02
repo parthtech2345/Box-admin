@@ -108,7 +108,7 @@ export default function DashboardOverviewPage() {
     {
       label: "Total Inquiries",
       value: stats.inquiries,
-      href: "/dashboard/contact",
+      href: "/dashboard/inquiries",
       icon: Mail,
       color: "text-blue-700",
       bg: "bg-blue-500/10",
@@ -248,7 +248,7 @@ export default function DashboardOverviewPage() {
               </p>
             </div>
             <Link
-              href="/dashboard/contact"
+              href="/dashboard/inquiries"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A65D32] hover:text-[#E97835] transition-colors"
             >
               <span>View All</span>

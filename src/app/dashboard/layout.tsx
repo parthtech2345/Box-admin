@@ -237,6 +237,18 @@ export default function DashboardLayout({
                   <Sliders className="w-4 h-4 shrink-0" />
                   <span>Management</span>
                 </Link>
+
+                <Link
+                  href="/dashboard/inquiries"
+                  onClick={() => setMobileSidebarOpen(false)}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${pathname === "/dashboard/inquiries"
+                    ? "bg-[#E97835] text-white shadow-xs"
+                    : "text-[#202A2E] hover:bg-[#F5F2EB]"
+                    }`}
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Inquiries</span>
+                </Link>
               </nav>
             </div>
 
