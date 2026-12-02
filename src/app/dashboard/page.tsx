@@ -90,14 +90,6 @@ export default function DashboardOverviewPage() {
       bg: "bg-[#A65D32]/10",
     },
     {
-      label: "Machinery",
-      value: stats.machinery,
-      href: "/dashboard/machinery",
-      icon: Cog,
-      color: "text-[#202A2E]",
-      bg: "bg-[#202A2E]/10",
-    },
-    {
       label: "Blog Articles",
       value: stats.blogs,
       href: "/dashboard/blogs",
@@ -208,7 +200,7 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* KPI Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
