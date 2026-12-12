@@ -17,9 +17,9 @@
   "about-us": {
     "sectionId": "about-us",
     "sectionName": "About Us & Statistics",
-    "badge": "ABOUT AAVRIT PACKAGING",
+    "badge": "ABOUT Aademo PACKAGING",
     "title": "Protection Begins With Better Packaging.",
-    "description": "At AAVRIT Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.",
+    "description": "At Aademo Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.",
     "bulletPoints": [
       "Continuous Quality Assurance & Burst Strength Testing",
       "High-Precision Auto Die-Cutting & Multi-Color Printing",
@@ -71,16 +71,25 @@
   },
   "product-categories": {
     "sectionId": "product-categories",
-    "sectionName": "Product Categories",
     "badge": "OUR PRODUCT RANGE",
-    "title": "Comprehensive Packaging Categories",
-    "subtitle": "Engineered box solutions designed for industrial, retail, and commercial needs.",
     "categories": [
       {
         "id": "corrugated-boxes",
         "title": "Corrugated Boxes",
         "image": "/home/product-categories/corrugated-boxes.png",
-        "href": "/products?category=corrugated-boxes"
+        "href": "/products?category=corrugated-boxes",
+        "name": "Corrugated Boxes",
+        "q": "Corrugated Boxes",
+        "label": "Corrugated Boxes",
+        "tag": "tag category badge",
+        "category": "tag category badge",
+        "badge": "tag category badge",
+        "number": "tag category badge",
+        "suffix": "tag category badge",
+        "description": "caoorugated description",
+        "a": "caoorugated description",
+        "subtext": "caoorugated description",
+        "quote": "caoorugated description"
       },
       {
         "id": "printed-corrugated-boxes",
@@ -113,20 +122,31 @@
         "href": "/products?category=ecommerce-packaging"
       }
     ],
-    "updatedAt": "2026-11-26T03:05:45.921Z"
+    "description": "Explore our range of heavy-duty industrial boxes, printed retail mailers, and specialized corrugated packaging solutions.",
+    "sectionName": "Product Categories",
+    "subtitle": "Explore our range of heavy-duty industrial boxes, printed retail mailers, and specialized corrugated packaging solutions.",
+    "title": "Comprehensive Packaging Categories",
+    "updatedAt": "2026-12-12T05:55:20.861Z"
   },
   "why-choose-us": {
     "sectionId": "why-choose-us",
-    "sectionName": "Why Choose Us",
-    "badge": "WHY WORK WITH US",
-    "title": "Built for Dependable Protection",
-    "subtitle": "Precision manufacturing and certified quality standards in every box.",
+    "badge": "WHY WORK WITH US ",
+    "description": "Discover how our manufacturing standards and rigorous quality assurance deliver dependable packaging performance. ",
     "features": [
       {
-        "number": "01",
-        "title": "Quality-Focused Manufacturing",
-        "description": "Careful attention to materials, construction and packaging quality at every stage.",
-        "tag": "Certified Testing"
+        "number": "Certified Testing ",
+        "title": "Quality-Focused Manufacturing ",
+        "description": "Careful attention to materials, construction and packaging quality at every stage. ",
+        "tag": "Certified Testing ",
+        "name": "Quality-Focused Manufacturing ",
+        "q": "Quality-Focused Manufacturing ",
+        "label": "Quality-Focused Manufacturing ",
+        "category": "Certified Testing ",
+        "badge": "Certified Testing ",
+        "suffix": "Certified Testing ",
+        "a": "Careful attention to materials, construction and packaging quality at every stage. ",
+        "subtext": "Careful attention to materials, construction and packaging quality at every stage. ",
+        "quote": "Careful attention to materials, construction and packaging quality at every stage. "
       },
       {
         "number": "02",
@@ -159,7 +179,10 @@
         "tag": "Dedicated Support"
       }
     ],
-    "updatedAt": "2026-11-26T03:05:45.921Z"
+    "sectionName": "Why Choose Us",
+    "subtitle": "Discover how our manufacturing standards and rigorous quality assurance deliver dependable packaging performance. ",
+    "title": "Built for Strength, Engineered for Protection ",
+    "updatedAt": "2026-12-12T05:53:29.243Z"
   },
   "custom-packaging": {
     "sectionId": "custom-packaging",
@@ -744,9 +767,8 @@
   },
   "testimonials": {
     "sectionId": "testimonials",
-    "sectionName": "Testimonials",
     "badge": "CLIENT EXPERIENCES",
-    "title": "What Our Partners Say",
+    "sectionName": "Testimonials",
     "subtitle": "Strong packaging builds stronger business relationships.",
     "testimonials": [
       {
@@ -800,14 +822,12 @@
         "quote": "The packaging requirements for our industrial supplies are addressed with a practical and suitable box design."
       }
     ],
-    "updatedAt": "2026-11-26T03:05:45.921Z"
+    "title": "What Our Partners Say",
+    "updatedAt": "2026-12-12T05:48:11.771Z"
   },
   "faq": {
     "sectionId": "faq",
-    "sectionName": "Frequently Asked Questions",
     "badge": "KNOWLEDGE BASE",
-    "title": "Frequently Asked Questions",
-    "subtitle": "Clear, practical answers about board strength, fluting, and custom orders.",
     "faqs": [
       {
         "id": "faq-1",
@@ -843,9 +863,24 @@
         "tag": "Quotations & Orders",
         "q": "How do I request a technical consultation or production quote?",
         "a": "Simply share your box dimensions, product weight, ply choice, and estimated quantity via our online form or phone. Our engineering desk will recommend the optimal paper GSM and share a detailed quotation within 24 hours."
+      },
+      {
+        "id": "item-1796996591365",
+        "title": "New Item",
+        "name": "New Item",
+        "description": "Description of the new item",
+        "image": "https://ob3tow2p2586sic3.public.blob.vercel-storage.com/uploads/1796996964414_favicon.ico",
+        "tag": "Feature",
+        "number": "06",
+        "mediaUrl": "https://ob3tow2p2586sic3.public.blob.vercel-storage.com/uploads/1796996964414_favicon.ico",
+        "logo": "https://ob3tow2p2586sic3.public.blob.vercel-storage.com/uploads/1796996964414_favicon.ico",
+        "mediaType": "image"
       }
     ],
-    "updatedAt": "2026-11-26T03:05:45.921Z"
+    "sectionName": "Frequently Asked Questions",
+    "subtitle": "Clear answers on flute selections, burst factor testing, custom dimensions, and minimum order quantities.",
+    "title": "Frequently Asked Questions",
+    "updatedAt": "2026-12-12T05:37:42.869Z"
   },
   "cta": {
     "sectionId": "cta",

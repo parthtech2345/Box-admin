@@ -41,9 +41,9 @@ export const DEFAULT_HOME_DATA: Record<string, any> = {
   "about-us": {
     sectionId: "about-us",
     sectionName: "About Us & Statistics",
-    badge: "ABOUT AAVRIT PACKAGING",
+    badge: "ABOUT Aademo PACKAGING",
     title: "Protection Begins With Better Packaging.",
-    description: "At AAVRIT Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.",
+    description: "At Aademo Packaging, we believe packaging is more than just a box. It is an essential part of protecting products, maintaining quality and helping businesses deliver with confidence.",
     secondParagraph: "From customized corrugated boxes to dependable bulk packaging solutions, our focus is on understanding business requirements and creating packaging that combines strength, practicality and value.",
     qualities: [
       "Built Around Your Requirements",
@@ -76,8 +76,8 @@ export const DEFAULT_HOME_DATA: Record<string, any> = {
     sectionId: "product-categories",
     sectionName: "Product Categories",
     badge: "OUR PRODUCT RANGE",
-    title: "Comprehensive Packaging Categories",
-    subtitle: "Explore our range of heavy-duty industrial boxes, printed retail mailers, and specialized corrugated packaging solutions.",
+    title: "Packaging Categories",
+    subtitle: "Heavy-duty corrugated boxes for industrial & retail needs.",
     categories: [
       { id: "corrugated-boxes", title: "Corrugated Boxes", image: "/home/product-categories/corrugated-boxes.png", href: "/products?category=corrugated-boxes" },
       { id: "printed-corrugated-boxes", title: "Printed Corrugated Boxes", image: "/home/product-categories/printed-corrugated-boxes.png", href: "/products?category=printed-corrugated-boxes" },
@@ -92,8 +92,8 @@ export const DEFAULT_HOME_DATA: Record<string, any> = {
     sectionId: "why-choose-us",
     sectionName: "Why Choose Us",
     badge: "WHY WORK WITH US",
-    title: "Built for Strength, Engineered for Protection",
-    subtitle: "Discover how our manufacturing standards and rigorous quality assurance deliver dependable packaging performance.",
+    title: "Built for Dependable Protection",
+    subtitle: "Precision manufacturing and tested strength you can rely on.",
     features: [
       { number: "01", title: "Quality-Focused Manufacturing", description: "Careful attention to materials, construction and packaging quality at every stage.", tag: "Certified Testing" },
       { number: "02", title: "Strength & Durability", description: "Corrugated packaging solutions designed to provide dependable product protection.", tag: "High Burst Factor" },
